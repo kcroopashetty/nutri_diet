@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide - Your Personal Diet Advisor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="app-container">
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="logo-area">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h1>NutriGuide</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="theme-toggle" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+            <p class="subtitle">Expert Diet & Nutrition Advice</p>
+        </header>
+
+        <main class="chat-area" id="chat-area">
+            <div class="message bot-message">
+                <div class="message-content">
+                    Hello! I'm NutriGuide. I can help you with diet plans, nutrition facts, and healthy eating habits.
+                    What's on your mind today?
+                </div>
+            </div>
+        </main>
+
+        <footer class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="user-input" placeholder="Ask about macros, meal plans, or superfoods..."
+                    autocomplete="off">
+                <button id="send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

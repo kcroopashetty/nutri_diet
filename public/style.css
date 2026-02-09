@@ -1,0 +1,466 @@
+:root {
+    /* Premium Color Palette */
+    --primary-color: #2E7D32;
+    /* Deep Forest Green */
+    --primary-light: #4CAF50;
+    /* Standard Green for accents */
+    --primary-dark: #1B5E20;
+    /* Darker Green */
+    --accent-color: #A5D6A7;
+    /* Soft Green */
+
+    --bg-color: #FAFAF9;
+    /* Warm Off-White/Stone */
+    --chat-bg: #FFFFFF;
+
+    --text-primary: #1C1C1E;
+    /* Almost Black */
+    --text-secondary: #52525B;
+    /* Dark Gray */
+    --text-light: #A1A1AA;
+    /* Light Gray */
+
+    --message-user-bg: #2E7D32;
+    --message-bot-bg: #F4F4F5;
+    /* Zinc 100 */
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+
+    /* Theme-specific colors (Light by default) */
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(0, 0, 0, 0.05);
+    --input-bg: #F4F4F5;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --bg-color: #09090B;
+    /* Zinc 950 */
+    --chat-bg: #18181B;
+    /* Zinc 900 */
+
+    --text-primary: #FAFAFA;
+    --text-secondary: #A1A1AA;
+    --text-light: #52525B;
+
+    --message-bot-bg: #27272A;
+    /* Zinc 800 */
+    --header-bg: rgba(24, 24, 27, 0.85);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --input-bg: #27272A;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+
+    /* Animation Constants */
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    /* Animated Mesh Background */
+    background: linear-gradient(135deg, var(--bg-color) 0%, #E8F5E9 100%);
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background:
+        radial-gradient(circle at 10% 20%, rgba(46, 125, 50, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(46, 125, 50, 0.05) 0%, transparent 40%);
+    z-index: -1;
+}
+
+/* Decorative Blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: -1;
+    opacity: 0.4;
+    animation: move 20s infinite alternate;
+}
+
+.blob-1 {
+    width: 400px;
+    height: 400px;
+    background: rgba(46, 125, 50, 0.2);
+    top: -100px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 300px;
+    height: 300px;
+    background: rgba(129, 199, 132, 0.3);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+    animation-duration: 25s;
+}
+
+.blob-3 {
+    width: 200px;
+    height: 200px;
+    background: rgba(200, 230, 201, 0.4);
+    top: 40%;
+    right: 20%;
+    animation-delay: -10s;
+    animation-duration: 15s;
+}
+
+[data-theme="dark"] .blob {
+    opacity: 0.15;
+}
+
+@keyframes move {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(100px, 50px) scale(1.1);
+    }
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    /* Slightly wider */
+    height: 100vh;
+    background-color: var(--chat-bg);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 520px) {
+    .app-container {
+        height: 90vh;
+        max-height: 850px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+}
+
+/* Header */
+.chat-header {
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text-primary);
+    padding: 16px 24px;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-areas:
+        "left right"
+        "subtitle subtitle";
+    align-items: center;
+}
+
+.header-left {
+    grid-area: left;
+    display: flex;
+    align-items: center;
+}
+
+.header-right {
+    grid-area: right;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    background: rgba(46, 125, 50, 0.1);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+.chat-header h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    grid-area: subtitle;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-top: 4px;
+}
+
+#theme-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+#theme-toggle:hover {
+    background: var(--input-bg);
+}
+
+/* Chat Area */
+.chat-area {
+    flex: 1;
+    padding: 100px 20px 24px 20px;
+    /* Top padding for absolute header */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+    background-color: var(--chat-bg);
+    transition: background-color var(--transition-slow);
+    background-image:
+        radial-gradient(circle at 100% 0%, rgba(46, 125, 50, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 0% 100%, rgba(46, 125, 50, 0.03) 0%, transparent 20%);
+}
+
+.message {
+    max-width: 85%;
+    display: flex;
+    flex-direction: column;
+    animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.user-message {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.bot-message {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.message-content {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: var(--shadow-sm);
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+}
+
+.bot-message .message-content {
+    background-color: var(--message-bot-bg);
+    color: var(--text-primary);
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Input Area */
+.input-area {
+    padding: 16px 20px 24px 20px;
+    background-color: var(--chat-bg);
+    border-top: 2px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    transition: background-color var(--transition-slow);
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 12px;
+    background-color: var(--input-bg);
+    /* Matches bot bg */
+    padding: 6px 6px 6px 20px;
+    border-radius: 40px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary-light);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+#user-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-primary);
+    padding: 4px 0;
+}
+
+#user-input::placeholder {
+    color: var(--text-light);
+}
+
+#send-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+}
+
+#send-btn:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+}
+
+#send-btn:active {
+    transform: scale(0.95);
+}
+
+#send-btn:disabled {
+    background-color: #E4E4E7;
+    color: #A1A1AA;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Scrollbar */
+.chat-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+.chat-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Animations */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Loading Dots */
+.typing-wrapper {
+    background: transparent;
+    box-shadow: none;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 6px;
+    padding: 12px 18px;
+    background-color: var(--message-bot-bg);
+    border-radius: var(--radius-md);
+    border-bottom-left-radius: 4px;
+    width: fit-content;
+    box-shadow: var(--shadow-sm);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #A1A1AA;
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+        opacity: 0.6;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
