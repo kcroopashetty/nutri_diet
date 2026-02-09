@@ -14,9 +14,50 @@
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
-    <div class="app-container">
+
+    <!-- Landing Page Section -->
+    <section id="landing-page" class="landing-page">
+        <div class="landing-content">
+            <div class="landing-header">
+                <i class="fa-solid fa-leaf main-logo"></i>
+                <h1 class="brand-name">NutriGuide</h1>
+            </div>
+
+            <h2 class="hero-title">Elevate Your Health with AI-Powered Nutrition</h2>
+            <p class="hero-subtitle">Get personalized diet plans, expert nutrition advice, and healthy habit tracking
+                from your dedicated AI advisor.</p>
+
+            <button id="start-btn" class="cta-button">
+                Begin Your Journey
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-bowl-food"></i>
+                    <h3>Personalized Plans</h3>
+                    <p>Meal plans tailored to your unique goals and preferences.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <h3>Macro Insights</h3>
+                    <p>Understand your nutrition at a deeper level with AI analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Expert nutrition advice whenever you need it most.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="app-container hidden" id="app-container">
         <header class="chat-header">
             <div class="header-left">
+                <button id="home-btn" title="Back to Home" class="nav-btn">
+                    <i class="fa-solid fa-house"></i>
+                </button>
                 <div class="logo-area">
                     <i class="fa-solid fa-leaf"></i>
                     <h1>NutriGuide</h1>
@@ -41,13 +82,58 @@
 
         <footer class="input-area">
             <div class="input-wrapper">
-                <input type="text" id="user-input" placeholder="Ask about macros, meal plans, or superfoods..."
-                    autocomplete="off">
+                <button id="mic-btn" title="Voice Interaction" class="mic-btn">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <input type="text" id="user-input" placeholder="Ask about macros, diet plans..." autocomplete="off">
                 <button id="send-btn">
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </div>
         </footer>
+    </div>
+
+    <!-- Onboarding / Profile Modal -->
+    <div id="profile-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <h2>Personalize NutriGuide</h2>
+            <p>Help me give you better advice by sharing a few details.</p>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label>Age Group</label>
+                    <select id="age-group">
+                        <option value="adult">Adult</option>
+                        <option value="teen">Teen</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Diet Preference</label>
+                    <select id="diet-pref">
+                        <option value="non-veg">Non-Vegetarian</option>
+                        <option value="veg">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Primary Goal</label>
+                    <select id="primary-goal">
+                        <option value="general">General Health</option>
+                        <option value="weight-loss">Weight Loss</option>
+                        <option value="muscle-gain">Muscle Gain</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Activity Level</label>
+                    <select id="activity-level">
+                        <option value="moderate">Moderate</option>
+                        <option value="low">Low</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button type="submit" class="cta-button save-profile">Save & Continue</button>
+            </form>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>

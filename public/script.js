@@ -1,9 +1,85 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // DOM Elements
     const chatArea = document.getElementById('chat-area');
-    const userInput = document.getElementById('user-input');
-    const sendBtn = document.getElementById('send-btn');
+    const messageInput = document.getElementById('user-input'); // Renamed from userInput
+    const sendButton = document.getElementById('send-btn'); // Renamed from sendBtn
     const themeToggle = document.getElementById('theme-toggle');
     const body = document.body;
+    const landingPage = document.getElementById('landing-page');
+    const startBtn = document.getElementById('start-btn');
+    const appContainer = document.getElementById('app-container');
+    const profileModal = document.getElementById('profile-modal');
+    const profileForm = document.getElementById('profile-form');
+    const micBtn = document.getElementById('mic-btn');
+    const homeBtn = document.getElementById('home-btn');
+
+    let userProfile = JSON.parse(localStorage.getItem('userProfile')) || null;
+    let isListening = false;
+
+    // Navigation Transitions
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            landingPage.classList.remove('fade-in'); // Reset for repeat visits
+            landingPage.classList.add('fade-out');
+            setTimeout(() => {
+                landingPage.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                appContainer.classList.add('fade-in');
+
+                // Show profile modal if not set
+                if (!userProfile) {
+                    profileModal.classList.remove('hidden');
+                } else {
+                    messageInput.focus();
+                }
+            }, 500);
+        });
+    }
+
+    if (homeBtn) {
+        homeBtn.addEventListener('click', () => {
+            appContainer.classList.add('fade-out');
+            setTimeout(() => {
+                appContainer.classList.add('hidden');
+                appContainer.classList.remove('fade-out');
+                landingPage.classList.remove('hidden', 'fade-out');
+                landingPage.classList.add('fade-in');
+            }, 500);
+        });
+    }
+
+    // Profile Form Handling
+    if (profileForm) {
+        profileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            userProfile = {
+                age: document.getElementById('age-group').value,
+                diet: document.getElementById('diet-pref').value,
+                goal: document.getElementById('primary-goal').value,
+                activity: document.getElementById('activity-level').value
+            };
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+            profileModal.classList.add('hidden');
+            messageInput.focus();
+
+            // Initial personalized greeting
+            appendMessage(`Profile updated! I'm now tailoring my advice for a ${userProfile.age} interested in ${userProfile.goal.replace('-', ' ')}. How can I help you first?`, 'bot');
+        });
+    }
+
+    // Voice / Mic Toggle (Visual only for now)
+    if (micBtn) {
+        micBtn.addEventListener('click', () => {
+            isListening = !isListening;
+            micBtn.classList.toggle('listening', isListening);
+            if (isListening) {
+                messageInput.placeholder = "Listening...";
+                // In a real app, Web Speech API would start here
+            } else {
+                messageInput.placeholder = "Ask about macros, diet plans...";
+            }
+        });
+    }
 
     // Theme Logic
     const currentTheme = localStorage.getItem('theme') || 'light';
@@ -35,8 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
         contentDiv.classList.add('message-content');
 
         if (sender === 'bot') {
-            // Simple Markdown Parser
+            // Simple Markdown Parser + Category Tags
             let formattedText = text
+                .replace(/\[TIP\]/g, '<span class="tag tag-tip">[TIP]</span>')
+                .replace(/\[FACT\]/g, '<span class="tag tag-fact">[FACT]</span>')
+                .replace(/\[WARNING\]/g, '<span class="tag tag-warning">[WARNING]</span>')
+                .replace(/\[ACTION\]/g, '<span class="tag tag-action">[ACTION]</span>')
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold
                 .replace(/^\* (.*$)/gim, '• $1') // List items
                 .replace(/\n/g, '<br>'); // Line breaks
@@ -67,12 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const sendMessage = async () => {
-        const message = userInput.value.trim();
+        const message = messageInput.value.trim();
         if (!message) return;
 
         appendMessage(message, 'user');
-        userInput.value = '';
-        sendBtn.disabled = true;
+        messageInput.value = '';
+        sendButton.disabled = true;
 
         const typingIndicator = showTypingIndicator();
 
@@ -82,7 +162,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ message })
+                body: JSON.stringify({
+                    message,
+                    context: userProfile
+                })
             });
 
             const data = await response.json();
@@ -104,14 +187,14 @@ document.addEventListener('DOMContentLoaded', () => {
             appendMessage("Network error. Please try again.", 'bot');
             console.error(error);
         } finally {
-            sendBtn.disabled = false;
-            userInput.focus();
+            sendButton.disabled = false;
+            messageInput.focus();
         }
     };
 
-    sendBtn.addEventListener('click', sendMessage);
+    sendButton.addEventListener('click', sendMessage);
 
-    userInput.addEventListener('keypress', (e) => {
+    messageInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
             sendMessage();
         }
